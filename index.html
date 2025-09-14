@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Hub - Where Dreams Come True ✨</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 300% 300%;
+            animation: gradientShift 8s ease infinite;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g"><stop offset="20%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="50%" stop-color="%23ffffff" stop-opacity="0.05"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="10" fill="url(%23g)"><animate attributeName="cx" values="20;80;20" dur="8s" repeatCount="indefinite"/></circle><circle cx="80" cy="80" r="15" fill="url(%23g)"><animate attributeName="cy" values="80;20;80" dur="10s" repeatCount="indefinite"/></circle></svg>');
+            opacity: 0.3;
+        }
+        
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(245, 87, 108, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        
+        .product-card:hover::before {
+            opacity: 1;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #667eea, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #667eea, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        
+        .price-tag {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53, #ffa726);
+            background-size: 200% 200%;
+            animation: priceGlow 3s ease infinite;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        @keyframes priceGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 2;
+            animation: bounce 2s infinite;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e, #2c3e50);
+            color: white;
+            padding: 4rem 0;
+            position: relative;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(102, 126, 234, 0.1);
+            font-family: serif;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .rating {
+            color: #ffc107;
+            filter: drop-shadow(0 0 5px rgba(255, 193, 7, 0.5));
+        }
+        
+        .btn-cart {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            animation: buttonGradient 4s ease infinite;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes buttonGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .btn-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        
+        .shopping-cart-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            animation: heartbeat 1.5s ease-in-out infinite both;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+        
+        .carousel-item img {
+            height: 600px;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+        
+        .carousel-caption {
+            background: rgba(0,0,0,0.3);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #667eea, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-icon:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .hero-text {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(245, 87, 108, 0.6);
+            font-size: 20px;
+            animation: floatUp 4s ease-in infinite;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(-10vh) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20vh) scale(0);
+            }
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .section-title::before {
+            content: '✨';
+            position: absolute;
+            left: -10px;
+            animation: twinkle 2s ease-in-out infinite alternate;
+        }
+        
+        .section-title::after {
+            content: '✨';
+            position: absolute;
+            right: -10px;
+            animation: twinkle 2s ease-in-out infinite alternate-reverse;
+        }
+        
+        @keyframes twinkle {
+            from { opacity: 0.3; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .love-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .love-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .love-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .magical-glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            animation: magicalGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes magicalGlow {
+            from { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            to { box-shadow: 0 0 40px rgba(245, 87, 108, 0.5); }
+        }
+        
+        .emoji-float {
+            position: absolute;
+            animation: emojiFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes emojiFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(0px) rotate(0deg); }
+            75% { transform: translateY(-15px) rotate(-5deg); }
+        }
+        
+        .success-message {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: 600;
+            animation: successPulse 0.6s ease-out;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .navbar {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.95) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+
+        // Floating hearts animation
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.querySelector('.floating-hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        
+        setInterval(createFloatingHeart, 1000);
+
+        // Toast initialization
+        const toastTrigger = document.querySelectorAll('.btn-cart');
+        const cartToast = document.getElementById('cartToast');
+        if (toastTrigger && cartToast) {
+            toastTrigger.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const toast = new bootstrap.Toast(cartToast);
+                    toast.show();
+                    updateCartCount();
+                });
+            });
+        }
+
+        // Cart count update
+        function updateCartCount() {
+            const badge = document.getElementById('cart-count');
+            let count = parseInt(badge.textContent);
+            badge.textContent = count + 1;
+            badge.style.animation = 'none';
+            badge.offsetHeight; // Trigger reflow
+            badge.style.animation = null;
+        }
+
+        // Product image hover effect
+        document.querySelectorAll('.product-card img').forEach(img => {
+            img.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            img.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</head>
+<body>
+    <!-- Floating Hearts Effect -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="emoji-float" style="left: -30px; top: 10px;">💝</span>
+                <i class="fas fa-shopping-bag me-2"></i>Shopping Hub
+                <span class="emoji-float" style="right: -30px; top: 10px;">✨</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#home">🏠 Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button" data-bs-toggle="dropdown">🛍️ Categories</a>
+                        <ul class="dropdown-menu magical-glow">
+                            <li><a class="dropdown-item" href="#electronics"><i class="fas fa-laptop me-2"></i>⚡ Electronics</a></li>
+                            <li><a class="dropdown-item" href="#fashion"><i class="fas fa-tshirt me-2"></i>👗 Fashion</a></li>
+                            <li><a class="dropdown-item" href="#home-garden"><i class="fas fa-home me-2"></i>🏡 Home & Garden</a></li>
+                            <li><a class="dropdown-item" href="#sports"><i class="fas fa-dumbbell me-2"></i>🏃 Sports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#deals">🔥 Amazing Deals</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#about">💖 About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#contact">📞 Contact</a></li>
+                </ul>
+                
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Find your dreams... 🔍" style="border-radius: 25px;">
+                    <button class="btn love-button" type="submit" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; border-radius: 25px; padding: 0.5rem 1rem;">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn love-button position-relative" style="background: linear-gradient(45deg, #f5576c, #f093fb); color: white; border: none; border-radius: 25px; padding: 0.5rem 1rem;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="shopping-cart-badge" id="cart-count">3</span>
+                    </button>
+                    <button class="btn love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 25px; padding: 0.5rem 1rem;">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="btn love-button" style="background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; border: none; border-radius: 25px; padding: 0.75rem 1.5rem; font-weight: 600;">
+                        💫 Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-text">
+                        <h1 class="display-3 fw-bold mb-4">
+                            Welcome to Your <span style="background: linear-gradient(45deg, #ffa726, #ff8e53); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dream</span> Shopping Hub! 🌟
+                        </h1>
+                        <p class="lead mb-4 fs-4">
+                            ✨ Where every purchase is a moment of pure joy! Discover products that make your heart sing and your soul dance with happiness. 💃
+                        </p>
+                        <p class="mb-5 fs-5" style="opacity: 0.9;">
+                            🎉 Join millions of happy customers who've found their perfect matches here!
+                        </p>
+                        <div class="d-flex gap-3">
+                            <button class="btn love-button btn-lg" style="background: linear-gradient(45deg, #fff, #f8f9fa); color: #667eea; border: none; border-radius: 30px; padding: 1rem 2rem; font-weight: 700; box-shadow: 0 8px 25px rgba(255,255,255,0.3);">
+                                <i class="fas fa-shopping-bag me-2"></i>Start Your Journey! 🚀
+                            </button>
+                            <button class="btn love-button btn-lg" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 30px; padding: 1rem 2rem; font-weight: 700; backdrop-filter: blur(10px);">
+                                🎁 View Magical Deals
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=400&fit=crop" class="img-fluid rounded magical-glow" alt="Shopping Joy" style="border-radius: 30px !important;">
+                        <div class="emoji-float" style="top: -20px; left: 20px; font-size: 2rem;">🎈</div>
+                        <div class="emoji-float" style="top: 50px; right: 20px; font-size: 2rem; animation-delay: -2s;">🌟</div>
+                        <div class="emoji-float" style="bottom: 20px; left: 50px; font-size: 2rem; animation-delay: -4s;">💖</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-5" style="background: linear-gradient(135deg, #f8f9fa, #ffffff, #f1f3f4);">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title" style="font-weight: 800; color: #667eea;">Why You'll Fall in Love With Us</h2>
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="feature-icon">🚀</div>
+                    <h5 style="color: #2c3e50; font-weight: 700;">Lightning Fast & FREE Shipping</h5>
+                    <p class="text-muted">Your happiness delivered faster than you can say "WOW!" 💨</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="feature-icon">💝</div>
+                    <h5 style="color: #2c3e50; font-weight: 700;">Love It or Return It!</h5>
+                    <p class="text-muted">30-day happiness guarantee - because your smile matters! 😊</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="feature-icon">🤗</div>
+                    <h5 style="color: #2c3e50; font-weight: 700;">24/7 Caring Support</h5>
+                    <p class="text-muted">Our friendly team is here to make your day brighter! ☀️</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="feature-icon">🔒</div>
+                    <h5 style="color: #2c3e50; font-weight: 700;">Fort Knox Secure</h5>
+                    <p class="text-muted">Your precious details are safe with us! 🛡️</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Carousel -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title" style="font-weight: 800; color: #667eea;">Products That'll Make Your Heart Skip a Beat 💓</h2>
+            <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner" style="border-radius: 25px; overflow: hidden;">
+                    <div class="carousel-item active">
+                        <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=1200&h=600&fit=crop" class="d-block w-100" alt="Electronics Sale">
+                        <div class="carousel-caption">
+                            <h2 style="font-weight: 800;">🔥 ELECTRONICS BONANZA!</h2>
+                            <p class="fs-5">Up to 70% OFF on gadgets that'll blow your mind! 🤯</p>
+                            <button class="btn love-button btn-lg" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; border-radius: 30px; padding: 1rem 2rem; font-weight: 700;">
+                                🛒 Shop & Save BIG!
+                            </button>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=600&fit=crop" class="d-block w-100" alt="Fashion Week">
+                        <div class="carousel-caption">
+                            <h2 style="font-weight: 800;">✨ FASHION WEEK SPECIAL!</h2>
+                            <p class="fs-5">Runway trends at prices that'll make you dance! 💃</p>
+                            <button class="btn love-button btn-lg" style="background: linear-gradient(45deg, #f5576c, #f093fb); color: white; border: none; border-radius: 30px; padding: 1rem 2rem; font-weight: 700;">
+                                👗 Explore & Shine!
+                            </button>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1586880244386-8b3e34c8382c?w=1200&h=600&fit=crop" class="d-block w-100" alt="Home Decor">
+                        <div class="carousel-caption">
+                            <h2 style="font-weight: 800;">🏠 HOME SWEET HOME!</h2>
+                            <p class="fs-5">Transform your space into a cozy paradise! 🌈</p>
+                            <button class="btn love-button btn-lg" style="background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; border: none; border-radius: 30px; padding: 1rem 2rem; font-weight: 700;">
+                                🏡 Discover Magic!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-5" style="background: linear-gradient(135deg, #667eea, #764ba2); position: relative;">
+        <div class="container">
+            <h2 class="text-center mb-5 text-white" style="font-weight: 800;">🎪 Your Wonderland of Categories</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4 text-center">
+                    <div class="card h-100 product-card" style="background: linear-gradient(145deg, #ffffff, #f8f9fa);">
+                        <div class="card-body position-relative">
+                            <div class="category-icon">🏠</div>
+                            <h5 class="card-title" style="color: #2c3e50; font-weight: 700;">Home & Garden Dreams</h5>
+                            <p class="card-text">🌺 Create your perfect sanctuary of happiness!</p>
+                            <button class="btn love-button" style="background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; border: none; border-radius: 25px; padding: 0.75rem 2rem; font-weight: 600;">
+                                Build Dreams! 🏡
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 text-center">
+                    <div class="card h-100 product-card" style="background: linear-gradient(145deg, #ffffff, #f8f9fa);">
+                        <div class="card-body position-relative">
+                            <div class="category-icon">🏃</div>
+                            <h5 class="card-title" style="color: #2c3e50; font-weight: 700;">Sports & Wellness</h5>
+                            <p class="card-text">💪 Gear up for your most epic adventures yet!</p>
+                            <button class="btn love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 25px; padding: 0.75rem 2rem; font-weight: 600;">
+                                Get Strong! 💪
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 text-center">
+                    <div class="card h-100 product-card" style="background: linear-gradient(145deg, #ffffff, #f8f9fa);">
+                        <div class="card-body position-relative">
+                            <div class="category-icon">💻</div>
+                            <h5 class="card-title" style="color: #2c3e50; font-weight: 700;">Electronics Paradise</h5>
+                            <p class="card-text">🚀 Gadgets that'll make you feel like Tony Stark!</p>
+                            <button class="btn love-button" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; border-radius: 25px; padding: 0.75rem 2rem; font-weight: 600;">
+                                Explore Magic! ⚡
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 text-center">
+                    <div class="card h-100 product-card" style="background: linear-gradient(145deg, #ffffff, #f8f9fa);">
+                        <div class="card-body position-relative">
+                            <div class="category-icon">👗</div>
+                            <h5 class="card-title" style="color: #2c3e50; font-weight: 700;">Fashion Fairytale</h5>
+                            <p class="card-text">✨ Styles that'll make you shine brighter than stars!</p>
+                            <button class="btn love-button" style="background: linear-gradient(45deg, #f5576c, #f093fb); color: white; border: none; border-radius: 25px; padding: 0.75rem 2rem; font-weight: 600;">
+                                Shine Bright! 🌟
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Selling Products -->
+    <section id="deals" class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2 class="section-title" style="font-weight: 800; color: #667eea;">🌟 Products Flying Off Our Shelves!</h2>
+                <button class="btn love-button" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; border-radius: 25px; padding: 0.75rem 1.5rem; font-weight: 600;">
+                    See All Treasures! 🎁
+                </button>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card product-card h-100 position-relative">
+                        <span class="discount-badge">🔥 -25%</span>
+                        <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?w=300&h=200&fit=crop" class="card-img-top" alt="Headphones" style="border-radius: 20px 20px 0 0;">
+                        <div class="card-body d-flex flex-column position-relative" style="z-index: 2;">
+                            <h6 class="card-title" style="color: #2c3e50; font-weight: 700;">🎧 Wireless Headphones of Dreams</h6>
+                            <p class="card-text text-muted small">Premium sound that makes your soul dance! 💃</p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-muted">(4.5) 😍 2,347 happy customers!</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <div>
+                                    <span class="price-tag">$79.99</span>
+                                    <small class="text-muted text-decoration-line-through ms-2">$99.99</small>
+                                </div>
+                                <button class="btn btn-cart btn-sm love-button">
+                                    <i class="fas fa-cart-plus me-1"></i>Add Joy! 💖
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card product-card h-100 position-relative">
+                        <span class="discount-badge">⚡ -15%</span>
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop" class="card-img-top" alt="Running Shoes" style="border-radius: 20px 20px 0 0;">
+                        <div class="card-body d-flex flex-column position-relative" style="z-index: 2;">
+                            <h6 class="card-title" style="color: #2c3e50; font-weight: 700;">👟 Cloud-Walking Running Shoes</h6>
+                            <p class="card-text text-muted small">Feel like you're running on rainbows! 🌈</p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-muted">(5.0) 🤩 Perfect reviews!</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <div>
+                                    <span class="price-tag">$129.99</span>
+                                    <small class="text-muted text-decoration-line-through ms-2">$149.99</small>
+                                </div>
+                                <button class="btn btn-cart btn-sm love-button">
+                                    <i class="fas fa-cart-plus me-1"></i>Run Free! 🏃
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card product-card h-100 position-relative">
+                        <span class="discount-badge">💥 -30%</span>
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop" class="card-img-top" alt="Smart Watch" style="border-radius: 20px 20px 0 0;">
+                        <div class="card-body d-flex flex-column position-relative" style="z-index: 2;">
+                            <h6 class="card-title" style="color: #2c3e50; font-weight: 700;">⌚ Life-Changing Smart Watch</h6>
+                            <p class="card-text text-muted small">Your personal wellness companion! 🧘‍♀️</p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="text-muted">(4.0) 💪 Fitness lovers' choice!</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <div>
+                                    <span class="price-tag">$199.99</span>
+                                    <small class="text-muted text-decoration-line-through ms-2">$279.99</small>
+                                </div>
+                                <button class="btn btn-cart btn-sm love-button">
+                                    <i class="fas fa-cart-plus me-1"></i>Track Life! ⚡
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card product-card h-100 position-relative">
+                        <span class="discount-badge">☕ -20%</span>
+                        <img src="https://images.unsplash.com/photo-1555651111-4379b7a0b3b2?w=300&h=200&fit=crop" class="card-img-top" alt="Coffee Maker" style="border-radius: 20px 20px 0 0;">
+                        <div class="card-body d-flex flex-column position-relative" style="z-index: 2;">
+                            <h6 class="card-title" style="color: #2c3e50; font-weight: 700;">☕ Magical Morning Coffee Maker</h6>
+                            <p class="card-text text-muted small">Brew liquid happiness every single day! ✨</p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-muted">(4.7) ☕ Coffee addicts approved!</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <div>
+                                    <span class="price-tag">$89.99</span>
+                                    <small class="text-muted text-decoration-line-through ms-2">$109.99</small>
+                                </div>
+                                <button class="btn btn-cart btn-sm love-button">
+                                    <i class="fas fa-cart-plus me-1"></i>Brew Joy! ☕
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-5" style="background: linear-gradient(135deg, #f093fb, #f5576c, #4facfe); position: relative;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-white">
+                    <h3 style="font-weight: 800; font-size: 2.5rem;">💌 Join Our Family of Happy Shoppers!</h3>
+                    <p class="mb-0 fs-5" style="opacity: 0.95;">Get first access to magical deals, surprise gifts, and products that'll make your heart sing! 🎵</p>
+                    <div class="mt-3">
+                        <span class="badge" style="background: rgba(255,255,255,0.3); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">
+                            🎁 Welcome gift for new subscribers!
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-group" style="border-radius: 30px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <input type="email" class="form-control" placeholder="Your email address (we promise to make you smile!) 😊" style="border: none; padding: 1.2rem 1.5rem; font-size: 1.1rem;">
+                        <button class="btn love-button" type="button" style="background: linear-gradient(45deg, #fff, #f8f9fa); color: #f5576c; border: none; padding: 1.2rem 2rem; font-weight: 700; font-size: 1.1rem;">
+                            🚀 Join the Magic!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5" style="background: linear-gradient(135deg, #f8f9fa, #ffffff);">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title" style="font-weight: 800; color: #667eea;">💕 Love Letters From Our Amazing Customers</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card text-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" class="rounded-circle mb-3 magical-glow" alt="Happy Customer" width="80" height="80">
+                        <div class="rating mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p style="font-style: italic; color: #2c3e50;">"Shopping Hub isn't just a store - it's pure magic! Every package feels like Christmas morning! 🎄 I'm completely addicted to the joy they deliver!"</p>
+                        <h6 style="color: #667eea; font-weight: 700;">John Smith 😄</h6>
+                        <small class="text-muted">💖 Verified Happy Customer</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card text-center">
+                        <div class="rating mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p style="font-style: italic; color: #2c3e50;">"Shopping Hub isn't just a store - it's pure magic! Every package feels like Christmas morning! 🎄 I'm completely addicted to the joy they deliver!"</p>
+                        <h6 style="color: #667eea; font-weight: 700;">Sarah Johnson 🌸</h6>
+                        <small class="text-muted">💖 Verified Happy Customer</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card text-center">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" class="rounded-circle mb-3 magical-glow" alt="Happy Customer" width="80" height="80">
+                        <div class="rating mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p style="font-style: italic; color: #2c3e50;">"Found exactly what I was looking for and at amazing prices! The website is so fun to use. Shopping here is pure joy! 🎉"</p>
+                        <h6 style="color: #667eea; font-weight: 700;">Mike Wilson 🌟</h6>
+                        <small class="text-muted">💖 Verified Happy Customer</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 style="font-weight: 800; font-size: 1.8rem;">
+                        <i class="fas fa-shopping-bag me-2"></i>Shopping Hub ✨
+                    </h5>
+                    <p style="font-size: 1.1rem; opacity: 0.9;">
+                        🌟 Where every purchase is a celebration and every customer becomes family! We're not just selling products - we're delivering happiness, one smile at a time! 💖
+                    </p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white love-button" style="background: rgba(255,255,255,0.1); padding: 0.75rem; border-radius: 50%; backdrop-filter: blur(10px);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white love-button" style="background: rgba(255,255,255,0.1); padding: 0.75rem; border-radius: 50%; backdrop-filter: blur(10px);"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white love-button" style="background: rgba(255,255,255,0.1); padding: 0.75rem; border-radius: 50%; backdrop-filter: blur(10px);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white love-button" style="background: rgba(255,255,255,0.1); padding: 0.75rem; border-radius: 50%; backdrop-filter: blur(10px);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 style="color: #ffa726; font-weight: 700;">💫 Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">🏠 About Our Story</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">💌 Contact & Care</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">📖 Joy Blog</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">🌟 Join Our Team</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 style="color: #ffa726; font-weight: 700;">🎪 Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">💻 Tech Wonders</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">👗 Fashion Magic</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">🏡 Home Dreams</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">💪 Sports & Fun</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 style="color: #ffa726; font-weight: 700;">🤗 Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">💡 Help & Happiness</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">🚀 Lightning Shipping</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">💝 Easy Returns</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">📦 Track Your Joy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 style="color: #ffa726; font-weight: 700;">🔒 Legal Love</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">🛡️ Privacy Promise</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">📋 Happy Terms</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">🍪 Cookie Care</a></li>
+                        <li><a href="#" class="text-white-50" style="transition: color 0.3s;">💰 Refund Joy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.2); margin: 3rem 0;">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0" style="font-size: 1.1rem;">© 2024 Shopping Hub - Spreading joy across the world! 🌍💖</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end align-items-center gap-2">
+                        <span style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">🔒 100% Secure Payments</span>
+                        <div class="ms-2">💳✨</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast for Cart Notifications -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="cartToast" class="toast" role="alert">
+            <div class="toast-header" style="background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; border: none;">
+                <i class="fas fa-shopping-cart me-2"></i>
+                <strong class="me-auto">🎉 Shopping Hub Magic!</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" style="background: linear-gradient(145deg, #ffffff, #f8f9fa); font-weight: 600;">
+                ✨ Woohoo! Another piece of happiness added to your cart! 💖
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
+        <div id="successToast" class="toast" role="alert">
+            <div class="toast-header" style="background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; border: none;">
+                <i class="fas fa-heart me-2"></i>
+                <strong class="me-auto">💕 You're Amazing!</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body success-message" style="border: none;">
+                🎊 Welcome to our family of happy shoppers!
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Product Quick View -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="border-radius: 25px; border: none; overflow: hidden;">
+                <div class="modal-header" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none;">
+                    <h5 class="modal-title" style="font-weight: 800;">✨ Product Magic Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="padding: 2rem;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?w=400&h=300&fit=crop" class="img-fluid magical-glow" alt="Product" style="border-radius: 20px;">
+                            <div class="emoji-float" style="top: -10px; right: 20px; font-size: 2rem;">🎈</div>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 style="color: #2c3e50; font-weight: 800;">🎧 Wireless Headphones of Dreams</h4>
+                            <div class="rating mb-3">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-muted ms-2">(4.5) 🤩 2,347 people absolutely love this!</span>
+                            </div>
+                            <p class="text-muted">Premium wireless headphones with active noise cancellation and 30-hour battery life. Perfect for music lovers and professionals who want to feel like they're in their own musical paradise! 🎵</p>
+                            <div class="mb-3">
+                                <span class="price-tag fs-4">$79.99</span>
+                                <small class="text-muted text-decoration-line-through ms-2">$99.99</small>
+                                <span class="badge" style="background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; padding: 0.5rem 1rem; border-radius: 20px; margin-left: 0.5rem;">🔥 25% OFF - Limited Time!</span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 700; color: #2c3e50;">🎨 Choose Your Vibe:</label>
+                                <div class="d-flex gap-2">
+                                    <input type="radio" class="btn-check" name="color" id="black" checked>
+                                    <label class="btn love-button" for="black" style="background: linear-gradient(45deg, #2c3e50, #34495e); color: white; border: none; border-radius: 20px;">🖤 Midnight Black</label>
+                                    <input type="radio" class="btn-check" name="color" id="white">
+                                    <label class="btn love-button" for="white" style="background: linear-gradient(45deg, #ecf0f1, #bdc3c7); color: #2c3e50; border: none; border-radius: 20px;">🤍 Pearl White</label>
+                                    <input type="radio" class="btn-check" name="color" id="blue">
+                                    <label class="btn love-button" for="blue" style="background: linear-gradient(45deg, #3498db, #2980b9); color: white; border: none; border-radius: 20px;">💙 Ocean Blue</label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 700; color: #2c3e50;">📦 How many pieces of happiness?</label>
+                                <div class="input-group" style="width: 150px;">
+                                    <button class="btn love-button" type="button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none;">-</button>
+                                    <input type="number" class="form-control text-center" value="1" min="1" style="border: 2px solid #667eea; font-weight: 600;">
+                                    <button class="btn love-button" type="button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none;">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border: none; padding: 1.5rem 2rem;">
+                    <button type="button" class="btn love-button" data-bs-dismiss="modal" style="background: rgba(0,0,0,0.1); color: #2c3e50; border: none; border-radius: 25px; padding: 0.75rem 1.5rem;">Maybe Later 😊</button>
+                    <button type="button" class="btn love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 25px; padding: 0.75rem 2rem; font-weight: 600;">
+                        <i class="fas fa-heart me-2"></i>Add to Wishlist! 💕
+                    </button>
+                    <button type="button" class="btn love-button" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; border-radius: 25px; padding: 0.75rem 2rem; font-weight: 600;">
+                        <i class="fas fa-cart-plus me-2"></i>Add Pure Joy! 🛒✨
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offcanvas Shopping Cart -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="shoppingCart" style="border-radius: 25px 0 0 25px; overflow: hidden;">
+        <div class="offcanvas-header" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white;">
+            <h5 class="offcanvas-title" style="font-weight: 800;">
+                <i class="fas fa-shopping-cart me-2"></i>🛒 Your Cart of Happiness!
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" style="background: linear-gradient(145deg, #f8f9fa, #ffffff);">
+            <div class="d-flex flex-column h-100">
+                <!-- Cart Items -->
+                <div class="flex-grow-1">
+                    <div class="text-center mb-3">
+                        <span class="badge" style="background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">
+                            🎉 You're $20.01 away from FREE shipping!
+                        </span>
+                    </div>
+                    
+                    <div class="cart-item border-bottom pb-3 mb-3" style="background: white; padding: 1rem; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                        <div class="row align-items-center">
+                            <div class="col-3">
+                                <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?w=80&h=60&fit=crop" class="img-fluid rounded magical-glow" alt="Product" style="border-radius: 10px;">
+                            </div>
+                            <div class="col-6">
+                                <h6 class="mb-1" style="color: #2c3e50; font-weight: 700;">🎧 Wireless Headphones</h6>
+                                <small class="text-muted">Color: Midnight Black 🖤</small>
+                                <div class="d-flex align-items-center mt-2">
+                                    <button class="btn btn-sm love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 15px; padding: 0.25rem 0.75rem;">-</button>
+                                    <span class="mx-3 fw-bold" style="color: #667eea; font-size: 1.1rem;">1</span>
+                                    <button class="btn btn-sm love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 15px; padding: 0.25rem 0.75rem;">+</button>
+                                </div>
+                            </div>
+                            <div class="col-3 text-end">
+                                <div class="fw-bold price-tag" style="font-size: 1rem;">$79.99</div>
+                                <button class="btn btn-sm love-button mt-1" style="background: rgba(255,107,107,0.1); color: #ff6b6b; border: none; border-radius: 10px;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-item border-bottom pb-3 mb-3" style="background: white; padding: 1rem; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                        <div class="row align-items-center">
+                            <div class="col-3">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=80&h=60&fit=crop" class="img-fluid rounded magical-glow" alt="Product" style="border-radius: 10px;">
+                            </div>
+                            <div class="col-6">
+                                <h6 class="mb-1" style="color: #2c3e50; font-weight: 700;">👟 Cloud-Walking Shoes</h6>
+                                <small class="text-muted">Size: 10 US 🦶</small>
+                                <div class="d-flex align-items-center mt-2">
+                                    <button class="btn btn-sm love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 15px; padding: 0.25rem 0.75rem;">-</button>
+                                    <span class="mx-3 fw-bold" style="color: #667eea; font-size: 1.1rem;">1</span>
+                                    <button class="btn btn-sm love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 15px; padding: 0.25rem 0.75rem;">+</button>
+                                </div>
+                            </div>
+                            <div class="col-3 text-end">
+                                <div class="fw-bold price-tag" style="font-size: 1rem;">$129.99</div>
+                                <button class="btn btn-sm love-button mt-1" style="background: rgba(255,107,107,0.1); color: #ff6b6b; border: none; border-radius: 10px;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-item border-bottom pb-3 mb-3" style="background: white; padding: 1rem; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                        <div class="row align-items-center">
+                            <div class="col-3">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=80&h=60&fit=crop" class="img-fluid rounded magical-glow" alt="Product" style="border-radius: 10px;">
+                            </div>
+                            <div class="col-6">
+                                <h6 class="mb-1" style="color: #2c3e50; font-weight: 700;">⌚ Life-Changing Watch</h6>
+                                <small class="text-muted">Color: Silver Magic ✨</small>
+                                <div class="d-flex align-items-center mt-2">
+                                    <button class="btn btn-sm love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 15px; padding: 0.25rem 0.75rem;">-</button>
+                                    <span class="mx-3 fw-bold" style="color: #667eea; font-size: 1.1rem;">1</span>
+                                    <button class="btn btn-sm love-button" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); color: white; border: none; border-radius: 15px; padding: 0.25rem 0.75rem;">+</button>
+                                </div>
+                            </div>
+                            <div class="col-3 text-end">
+                                <div class="fw-bold price-tag" style="font-size: 1rem;">$199.99</div>
+                                <button class="btn btn-sm love-button mt-1" style="background: rgba(255,107,107,0.1); color: #ff6b6b; border: none; border-radius: 10px;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cart Summary -->
+                <div style="background: white; padding: 1.5rem; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span style="color: #2c3e50; font-weight: 600;">Subtotal:</span>
+                        <span style="color: #2c3e50; font-weight: 600;">$409.97</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span style="color: #2c3e50; font-weight: 600;">Shipping:</span>
+                        <span class="text-success fw-bold">🚀 FREE! (You're awesome!)</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span style="color: #2c3e50; font-weight: 600;">Tax:</span>
+                        <span style="color: #2c3e50; font-weight: 600;">$32.80</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span style="color: #4facfe; font-weight: 600;">Happy Customer Discount:</span>
+                        <span style="color: #4facfe; font-weight: 600;">-$10.00 🎁</span>
+                    </div>
+                    <hr style="border-color: #667eea; margin: 1rem 0;">
+                    <div class="d-flex justify-content-between mb-3">
+                        <strong style="color: #2c3e50; font-size: 1.2rem;">Total Joy:</strong>
+                        <strong class="price-tag" style="font-size: 1.3rem;">$432.77</strong>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn love-button btn-lg" style="background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; border: none; border-radius: 25px; padding: 1rem 2rem; font-weight: 700; font-size: 1.1rem;">
+                            🎉 Checkout & Celebrate! 
+                        </button>
+                        <button class="btn love-button" style="background: rgba(102, 126, 234, 0.1); color: #667eea; border: none; border-radius: 25px; padding: 0.75rem 2rem; font-weight: 600;">
+                            🛍️ Continue Shopping Adventure
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <small style="color: #667eea; font-weight: 500;">
+                            🔒 100% Secure Checkout • 💖 30-Day Love Guarantee
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="btn love-button position-fixed" id="backToTop" style="display: none; z-index: 1000; bottom: 20px; right: 20px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 1.5rem; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);">
+        <i class="fas fa-rocket"></i>
+    </button>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Enhanced emotional interactions
+        let cartCount = 3;
+        let heartsCreated = 0;
+        
+        // Create floating hearts effect
+        function createFloatingHeart() {
+            if (heartsCreated >= 50) return; // Limit hearts for performance
+            
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['💖', '💕', '💝', '✨', '🌟', '💫'][Math.floor(Math.random() * 6)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.getElementById('floatingHearts').appendChild(heart);
+            heartsCreated++;
+            
+            setTimeout(() => {
+                heart.remove();
+                heartsCreated--;
+            }, 6000);
+        }
+        
+        // Create hearts periodically
+        setInterval(createFloatingHeart, 3000);
+        
+        // Enhanced add to cart with celebration
+        document.querySelectorAll('.btn-cart, button[class*="btn-cart"]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartCount++;
+                document.getElementById('cart-count').textContent = cartCount;
+                
+                // Create celebration hearts
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => createFloatingHeart(), i * 200);
+                }
+                
+                // Show emotional toast
+                const toast = new bootstrap.Toast(document.getElementById('cartToast'));
+                toast.show();
+                
+                // Button celebration animation
+                this.style.transform = 'scale(1.2)';
+                this.innerHTML = '<i class="fas fa-heart me-2"></i>Added! 💖';
+                
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                    this.innerHTML = '<i class="fas fa-cart-plus me-1"></i>Add Joy! 💖';
+                }, 1500);
+            });
+        });
+        
+        // Shopping cart offcanvas with celebration
+        document.querySelector('.btn.love-button.position-relative').addEventListener('click', function() {
+            const offcanvas = new bootstrap.Offcanvas(document.getElementById('shoppingCart'));
+            offcanvas.show();
+            
+            // Create celebration
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => createFloatingHeart(), i * 300);
+            }
+        });
+        
+        // Enhanced wishlist with love animation
+        document.querySelectorAll('.love-button').forEach(button => {
+            if (button.innerHTML.includes('fa-heart') && !button.innerHTML.includes('cart')) {
+                button.addEventListener('click', function() {
+                    const wasLiked = this.style.background.includes('ff6b6b');
+                    
+                    if (!wasLiked) {
+                        this.style.background = 'linear-gradient(45deg, #ff6b6b, #ff8e53)';
+                        this.innerHTML = '<i class="fas fa-heart"></i>';
+                        
+                        // Create love explosion
+                        for (let i = 0; i < 8; i++) {
+                            setTimeout(() => createFloatingHeart(), i * 100);
+                        }
+                        
+                        // Show love message
+                        const toast = document.createElement('div');
+                        toast.className = 'toast show position-fixed top-50 start-50 translate-middle';
+                        toast.style.zIndex = '9999';
+                        toast.innerHTML = `
+                            <div class="toast-body success-message text-center">
+                                💕 Added to your wishlist! You have amazing taste! ✨
+                            </div>
+                        `;
+                        document.body.appendChild(toast);
+                        
+                        setTimeout(() => toast.remove(), 3000);
+                    } else {
+                        this.style.background = 'linear-gradient(45deg, #f8f9fa, #e9ecef)';
+                        this.style.color = '#6c757d';
+                        this.innerHTML = '<i class="far fa-heart"></i>';
+                    }
+                });
+            }
+        });
+        
+        // Magical search with encouragement
+        document.querySelector('form.d-flex button[type="submit"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            const searchTerm = this.previousElementSibling.value;
+            if (searchTerm) {
+                // Create search magic
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => createFloatingHeart(), i * 150);
+                }
+                
+                const encouragements = [
+                    `🔍 Searching for "${searchTerm}" with love!`,
+                    `✨ Finding magical results for "${searchTerm}"!`,
+                    `🌟 Discovering amazing "${searchTerm}" products!`,
+                    `💫 Your search for "${searchTerm}" is our command!`
+                ];
+                
+                const message = encouragements[Math.floor(Math.random() * encouragements.length)];
+                
+                const searchToast = document.createElement('div');
+                searchToast.className = 'toast show position-fixed top-0 start-50 translate-middle-x mt-5';
+                searchToast.style.zIndex = '9999';
+                searchToast.innerHTML = `
+                    <div class="toast-body success-message text-center">
+                        ${message}
+                    </div>
+                `;
+                document.body.appendChild(searchToast);
+                
+                setTimeout(() => searchToast.remove(), 4000);
+            } else {
+                const searchInput = this.previousElementSibling;
+                searchInput.placeholder = '✨ Tell us what makes you happy! 😊';
+                searchInput.style.borderColor = '#f5576c';
+                searchInput.focus();
+                
+                setTimeout(() => {
+                    searchInput.placeholder = 'Find your dreams... 🔍';
+                    searchInput.style.borderColor = '#ced4da';
+                }, 3000);
+            }
+        });
+        
+        // Emotional newsletter subscription
+        document.querySelector('.input-group button').addEventListener('click', function() {
+            const email = this.previousElementSibling.value;
+            if (email && email.includes('@')) {
+                // Celebration explosion
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => createFloatingHeart(), i * 100);
+                }
+                
+                // Show success with confetti effect
+                const successToast = new bootstrap.Toast(document.getElementById('successToast'));
+                successToast.show();
+                
+                this.previousElementSibling.value = '';
+                this.innerHTML = '🎉 Welcome to the family!';
+                
+                setTimeout(() => {
+                    this.innerHTML = '🚀 Join the Magic!';
+                }, 3000);
+            } else {
+                this.previousElementSibling.placeholder = '💌 We need your email to send you joy! 😊';
+                this.previousElementSibling.style.borderColor = '#f5576c';
+                this.previousElementSibling.focus();
+                
+                setTimeout(() => {
+                    this.previousElementSibling.placeholder = 'Your email address (we promise to make you smile!) 😊';
+                    this.previousElementSibling.style.borderColor = '#ced4da';
+                }, 4000);
+            }
+        });
+        
+        // Magical back to top with rocket
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+                backToTop.style.animation = 'bounce 1s infinite alternate';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('backToTop').addEventListener('click', function() {
+            // Rocket launch effect
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createFloatingHeart(), i * 100);
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            this.innerHTML = '<i class="fas fa-rocket"></i>';
+            this.style.transform = 'scale(1.2)';
+            
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 1000);
+        });
+        
+        // Product cards hover magic
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                createFloatingHeart();
+            });
+            
+            card.addEventListener('click', function() {
+                const modal = new bootstrap.Modal(document.getElementById('productModal'));
+                modal.show();
+                
+                // Modal entrance celebration
+                setTimeout(() => {
+                    for (let i = 0; i < 5; i++) {
+                        setTimeout(() => createFloatingHeart(), i * 200);
+                    }
+                }, 300);
+            });
+        });
+        
+        // Dynamic navbar effects
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.pageYOffset > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Category hover celebrations
+        document.querySelectorAll('.category-icon').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                createFloatingHeart();
+            });
+        });
+        
+        // Testimonial interactions
+        document.querySelectorAll('.testimonial-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                createFloatingHeart();
+                this.style.transform = 'scale(1.03) rotate(1deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+        
+        // Random encouragement messages
+        const encouragements = [
+            "You're amazing! 🌟",
+            "Keep exploring! ✨",
+            "You have great taste! 💖",
+            "Shopping with style! 👑",
+            "You're our favorite customer! 💕"
+        ];
+        
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 5 seconds
+                const message = encouragements[Math.floor(Math.random() * encouragements.length)];
+                
+                const encouragementToast = document.createElement('div');
+                encouragementToast.className = 'toast show position-fixed bottom-0 start-0 m-3';
+                encouragementToast.style.zIndex = '9999';
+                encouragementToast.innerHTML = `
+                    <div class="toast-body success-message">
+                        ${message}
+                    </div>
+                `;
+                document.body.appendChild(encouragementToast);
+                
+                setTimeout(() => encouragementToast.remove(), 3000);
+            }
+        }, 5000);
+        
+        // Initialize celebration on load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => createFloatingHeart(), i * 500);
+                }
+            }, 1000);
+        });
+        
+        console.log('🎉 Shopping Hub - Where Shopping Dreams Come True! Welcome to pure happiness! 💖');
+    </script>
+    <!-- Bootstrap JS and Essential Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script>
+        // Initialize all tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+
+        // Initialize all popovers
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl)
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+
+        // Shopping cart functionality
+        document.querySelectorAll('.btn-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const cartCount = document.getElementById('cart-count');
+                let count = parseInt(cartCount.innerText);
+                cartCount.innerText = count + 1;
+                
+                // Show success toast
+                const toast = new bootstrap.Toast(document.getElementById('successToast'));
+                toast.show();
+            });
+        });
+
+        // Create floating hearts animation
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            document.querySelector('.floating-hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        
+        setInterval(createFloatingHeart, 2000);
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
